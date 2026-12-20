@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+models/
+train_dataset*/
+*.safetensors
+*.bin
+*.pt
+*.arrow
