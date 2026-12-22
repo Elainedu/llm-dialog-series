@@ -6,7 +6,7 @@ QLoRA 微調（參數高效微調）
 
 用法:
     python train_qlora.py
-    python train_qlora.py --epochs 1 --output-dir models/qlora-adapter
+    python train_qlora.py --epochs 1 --adapter-out models/qlora-adapter
     python train_qlora.py --merge-after-train   # 訓練後自動 merge adapter
     python train_qlora.py --preflight           # 只做檢查不訓練
 """
@@ -90,12 +90,12 @@ def parse_args():
     parser.add_argument("--epochs",        type=int,   default=1)
     parser.add_argument("--micro-batch",   type=int,   default=4)
     parser.add_argument("--batch-size",    type=int,   default=16)
-    parser.add_argument("--lr",            type=float, default=5e-5)  # 原始訓練用 5e-5
+    parser.add_argument("--lr",            type=float, default=5e-5)  # 本腳本預設；llm-experiments/04 原始實驗用 2e-4
     parser.add_argument("--warmup-steps",  type=int,   default=100)
     parser.add_argument("--save-steps",    type=int,   default=500)
     parser.add_argument("--logging-steps", type=int,   default=20)
-    parser.add_argument("--lora-r",        type=int,   default=8)    # 原始訓練用 r=8
-    parser.add_argument("--lora-alpha",    type=int,   default=32)   # 原始訓練用 alpha=32
+    parser.add_argument("--lora-r",        type=int,   default=8)    # 本腳本預設；原始實驗用 r=64
+    parser.add_argument("--lora-alpha",    type=int,   default=32)   # 本腳本預設；原始實驗用 alpha=16（--target-modules auto = 全部線性層）
     parser.add_argument("--lora-dropout",  type=float, default=0.05)
     parser.add_argument("--target-modules", type=str,  default="query_key_value",
                         help="逗號分隔的 LoRA 目標層，預設 query_key_value（BLOOM 架構）")

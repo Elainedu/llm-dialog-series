@@ -1,10 +1,12 @@
 """
 LLM 對話系列統一展示 Demo
 
-三種模式對比同一 base model 在不同訓練階段的對話能力：
-  pretrained  — 原始預訓練模型（無微調，07 的模型）
-  sft         — 全量 SFT 微調 50k（08 訓練，05 展示）
-  qlora       — QLoRA 微調 100k，使用 merged model（04 訓練）
+以同一介面測試 BLOOM 系列模型在不同訓練方式下的對話能力（每次啟動載入一種模式）：
+  pretrained     — 原始預訓練模型（YeungNLP/bloomz-396m-zh，無微調）
+  sft            — 全量 SFT 微調 50k（Langboat/bloom-389m-zh，2 epochs）
+  sft2           — 全量 SFT 微調 50k（Langboat/bloom-389m-zh，5+5 epochs）
+  qlora          — QLoRA 微調 100k，merged model（YeungNLP/bloomz-396m-zh）
+  qlora_adapter  — 同上，改為 base + LoRA adapter 載入
 
 用法:
     python demo.py
@@ -64,7 +66,7 @@ LOW_QUALITY = ("yes, i am a computer program", "what is your task", "???")
 
 MODE_LABELS = {
     "pretrained":    "預訓練（未微調）",
-    "sft":           "全量 SFT 微調 50k — YeungNLP 2epochs",
+    "sft":           "全量 SFT 微調 50k — Langboat 2epochs",
     "sft2":          "全量 SFT 微調 50k — Langboat 5+5epochs",
     "qlora":         "QLoRA 微調 100k（merged）",
     "qlora_adapter": "QLoRA 微調 100k（adapter）",
@@ -225,7 +227,7 @@ def create_demo(model, tok, mode: str) -> gr.Blocks:
         gr.Markdown(
             f"## LLM 對話系列\n"
             f"**目前模式：** `{label}`\n\n"
-            "切換模式：`python demo.py --mode pretrained|sft|qlora|qlora_adapter`"
+            "切換模式：`python demo.py --mode pretrained|sft|sft2|qlora|qlora_adapter`（需重新啟動）"
         )
 
         chatbot = gr.Chatbot(label="對話", height=450, type="messages")
